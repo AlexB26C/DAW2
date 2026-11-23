@@ -50,7 +50,7 @@ function tirarDados(caras, dados) {
 
 function jugarRonda(caras, dados,jugadores) {
   let jugador = [];
-  let ganadorTemporal = [];
+  let ganadorTemporal = 0;
   let indice = 0;
 
   for (let i = 0; i < jugadores; i++) {
@@ -72,32 +72,43 @@ function jugarRonda(caras, dados,jugadores) {
 }
 
 function ganador(victorias) {
-  let victoriasGanador = victorias[0];
+  let maxVictorias = -1;
+  let indiceGanador = -1;
+  let empate = false;
+
   for (let i = 0; i < victorias.length; i++) {
-    if (victorias[i] > victoriasGanador) {
-      victoriasGanador = i;
+    if (victorias[i] > maxVictorias) {
+      maxVictorias = victorias[i];
+      indiceGanador = i;
+      empate = false;
+    } else if (victorias[i] === maxVictorias) {
+      empate = true;
     }
   }
 
-  if (victoriasGanador === 0) {
-    console.log("Empate")
+  if (empate || maxVictorias === 0) {
+    console.log("Empate");
   } else {
-    console.log("Ganador jugador " + victoriasGanador);
+    console.log("Ganador jugador " + (indiceGanador + 1));
   }
-
 }
 
 function miPartida() {
   const partida = inicializarPartida();
 
-  let victorias = [0]
+  let victorias = [];
+  for (let i = 0; i < partida.jugadores; i++) {
+    victorias.push(0); // O también sirve: victorias[i] = 0;
+  }
 
   for (let i = 0; i < partida.rondas; i++) {
     console.log(`\n--- Ronda ${i + 1} ---`);
 
     let indice = jugarRonda(partida.caras, partida.dados, partida.jugadores);
 
-    victorias[indice] += 1;
+    if (indice !== -1) {
+      victorias[indice] += 1;
+    }
   }
 
   ganador(victorias);

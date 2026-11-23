@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Simón</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #222;
+        }
+
+        .simon {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 10px;
+            background-color: #111;
+            border: 10px solid #111;
+        }
+
+        #rojo {
+            background-color: #ec1d07;
+        }
+
+        #verde {
+            background-color: #00ff6d;
+        }
+
+        #azul {
+            background-color: #059dff;
+        }
+
+        #blanco {
+            background-color: #ffffff;
+        }
+
+        .centro {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 140px;
+            height: 140px;
+            background-color: #111;
+            border-radius: 50%;
+            border: 8px solid #222;
+        }
+
+        .off {
+            filter: brightness(0.5);
+        }
+
+        .on {
+            filter: brightness(1);
+        }
+    </style>
+</head>
+<body>
+
+<div class="simon">
+    <div id="rojo" class="color off"></div>
+    <div id="verde" class="color off"></div>
+    <div id="blanco" class="color off"></div>
+    <div id="azul" class="color off"></div>
+    <div class="centro"></div>
+</div>
+<script src="Simon.js"></script>
+</body>
+</html>
