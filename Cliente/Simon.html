@@ -7,7 +7,7 @@
         body {
             margin: 0;
             height: 100vh;
-            display: flex;
+            display: inline-block;
             justify-content: center;
             align-items: center;
             background-color: #222;
@@ -62,6 +62,19 @@
         .on {
             filter: brightness(1);
         }
+
+        #miJugador {
+            display: flex;
+            flex-direction: column;
+            color: White;
+            align-items: baseline;
+        }
+
+        img {
+            width: 200px;
+            height: 200px;
+        }
+
     </style>
 </head>
 <body>
@@ -73,6 +86,8 @@
     <div id="azul" class="color off"></div>
     <div class="centro"></div>
 </div>
+<br><br>
+<div id="miJugador">Partidas</div>
 <script src="Simon.js"></script>
 </body>
 </html>
