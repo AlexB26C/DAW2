@@ -7,7 +7,7 @@
         body {
             margin: 0;
             height: 100vh;
-            display: inline-block;
+            display: flex;
             justify-content: center;
             align-items: center;
             background-color: #222;
@@ -43,6 +43,10 @@
             background-color: #ffffff;
         }
 
+        button {
+            border: none;
+        }
+
         .centro {
             position: absolute;
             top: 50%;
@@ -63,16 +67,26 @@
             filter: brightness(1);
         }
 
-        #miJugador {
-            display: flex;
-            flex-direction: column;
-            color: White;
-            align-items: baseline;
+        .dificultades button {
+            width: 140px;
+            height: 40px;
         }
 
-        img {
-            width: 200px;
-            height: 200px;
+        #alta {
+            background-color: red;
+        }
+
+        #media {
+            background-color: yellow;
+        }
+
+        #baja {
+            background-color: green;
+        }
+
+        #mensaje {
+            font-size: xxx-large;
+            color: White;
         }
 
     </style>
@@ -80,14 +94,23 @@
 <body>
 
 <div class="simon">
-    <div id="rojo" class="color off"></div>
-    <div id="verde" class="color off"></div>
-    <div id="blanco" class="color off"></div>
-    <div id="azul" class="color off"></div>
+    <button atributoColor="rojo" id="rojo" class="color off"></button>
+    <button atributoColor="verde" id="verde" class="color off"></button>
+    <button atributoColor="blanco" id="blanco" class="color off"></button>
+    <button atributoColor="azul" id="azul" class="color off"></button>
     <div class="centro"></div>
 </div>
 <br><br>
-<div id="miJugador">Partidas</div>
+
+<div class="dificultades">
+    <button id="baja">Dificultad baja</button>
+    <button id="media">Dificultad media</button>
+    <button id="alta">Dificultad alta</button>
+</div>
+<p id="mensaje">Elige la dificultad para empezar</p>
+<!-- <button id="secuencia">Secuencia</button>
+<button id="grabar">Grabar</button>
+<div id="miJugador">Partidas</div> -->
 <script src="Simon.js"></script>
 </body>
 </html>

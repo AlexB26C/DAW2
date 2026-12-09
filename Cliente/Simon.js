@@ -1,29 +1,122 @@
-function iluminar (letra){
+function iluminar (color){
 
-    let elementos = selectID(letra)
+    let elementos = document.getElementById(color)
     elementos.classList.replace('off', 'on');
 }
 
-function apagar (letra){
-    let elementos = selectID(letra);
+function apagar (color){
+    let elementos = document.getElementById(color)
     elementos.classList.replace('on', 'off');
 }
 
-function selectID (letra){
-    let idColor = '';
+const listaColores = ['rojo', 'verde', 'blanco', 'azul'];
+let secuenciaMaquina = [];
+let secuenciaJugador = [];
+let turnoJugador = false
+let velocidad = 800;
+let rondaActual = 1;
 
-    switch (letra){
-        case 'r': idColor = 'rojo'; break;
-        case 'v': idColor = 'verde'; break;
-        case 'a': idColor = 'azul'; break;
-        case 'b': idColor = 'blanco'; break;
-        default: return;
+const botonesColor = document.querySelectorAll('.color');
+const mensaje = document.getElementById('mensaje');
+
+
+
+document.getElementById('baja').addEventListener('click', () => iniciarJuego(4,900));
+document.getElementById('media').addEventListener('click', () => iniciarJuego(7,550));
+document.getElementById('alta').addEventListener('click', () => iniciarJuego(10,300));
+
+function iniciarJuego(cantidadColores, msVelocidad){
+    secuenciaJugador = [];
+    secuenciaMaquina = [];
+    velocidad = msVelocidad;
+    turnoJugador = false;
+    mensaje.textContent = 'Observa la secuencia...';
+    rondaActual = 1;
+
+    for (let i = 0; i < cantidadColores; i++) {
+        const indiceAleatorio = Math.floor(Math.random() * listaColores.length);
+        secuenciaMaquina.push(listaColores[indiceAleatorio]);
     }
 
-    return document.getElementById(idColor);
+    reproducirRonda()
 }
 
-let secuencia = prompt('Que secuencia quieres mostrar: ').toLowerCase();
+function reproducirRonda(){
+    turnoJugador = false;
+    secuenciaJugador = [];
+    mensaje.textContent = `Ronda ${rondaActual}`;
+
+    const subSecuencia = secuenciaMaquina.slice(0, rondaActual);
+    let tiempo = 600;
+
+    for (const color of subSecuencia){
+        setTimeout(() => iluminar(color), tiempo);
+        setTimeout(() => apagar(color), tiempo + velocidad / 2);
+        tiempo += velocidad;
+    }
+
+    setTimeout(() => {
+        turnoJugador = true;
+        mensaje.textContent = '!Tu turno¡'
+    }, tiempo);
+}
+
+botonesColor.forEach((boton) => {
+    const color = boton.getAttribute('atributoColor');
+
+    boton.addEventListener('click', () => {
+        if (!turnoJugador) return;
+
+        iluminar(color);
+        setTimeout(() => apagar(color), 250);
+
+        secuenciaJugador.push(color);
+        comprobarJugada();
+    })
+})
+
+function comprobarJugada(){
+    const indiceActual = secuenciaJugador.length - 1;
+    if (secuenciaJugador[indiceActual] !== secuenciaMaquina[indiceActual]) {
+        turnoJugador = false;
+        mensaje.textContent = 'Fallaste';
+        return;
+    }
+
+    if (secuenciaJugador.length === rondaActual){
+        turnoJugador = false;
+        if (rondaActual === secuenciaMaquina.length){
+            mensaje.textContent = 'Ganaste';
+        } else {
+            rondaActual++;
+            mensaje.textContent = 'Siguiente ronda';
+            setTimeout(() => reproducirRonda(), 1000);
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*let secuencia = prompt('Que secuencia quieres mostrar: ').toLowerCase();
 let arrSecuencia = secuencia.split("")
 
 let tiempo = 500;
@@ -44,23 +137,34 @@ divPartidas.innerHTML = "<p id='ganadas'>Ganadas: 15</p>" + "<p id='perdidas'>Pe
 
 Jugador.appendChild(divPartidas)
 
+let grabando = false;
+let colores = document.querySelectorAll('.color');
+const secuencia = document.getElementById('secuencia');
+const grabar = document.getElementById('grabar');
+let arrSecuencia = [];
 
-/*let nombre = document.createElement("p");
-let edad = document.createElement("p");
-let imagen = document.createElement("img");
-let divPartidas = document.createElement("div");
-let ganadas = document.createElement("p");
-let perdidas = document.createElement("p");
+grabar.addEventListener('click', () => {
+    grabando = true;
+    arrSecuencia = [];
+})
 
-nombre.innerText = "Nombre: Juan";
-edad.innerText = "Edad: 18";
-imagen.src = "Captura de pantalla 2026-11-12 091029.png";
-ganadas.innerText = "Ganadas: 15";
-perdidas.innerText = "Perdidas: 5";
 
-Jugador.appendChild(nombre);
-Jugador.appendChild(edad);
-Jugador.appendChild(imagen);
-Jugador.appendChild(divPartidas);
-divPartidas.appendChild(ganadas);
-divPartidas.appendChild(perdidas);*/
+colores.forEach(color => {
+    const valor = color.getAttribute('atributoColor');
+    color.addEventListener('click', () => {
+        if (grabando){
+            iluminar(valor)
+            arrSecuencia.push(valor);
+            setTimeout(() => apagar(valor), 500);
+        }
+    })
+})
+
+secuencia.addEventListener('click', () => {
+    if (grabando){
+        grabando = false;
+        alert(arrSecuencia.join(' - '))
+    }
+})
+*/
+
