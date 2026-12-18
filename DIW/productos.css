@@ -1,0 +1,123 @@
+body {
+    background-color: bisque;
+}
+#todo {
+    display: flex;
+    justify-content: center;
+}
+
+h2, h3 {
+    margin: 10px;
+}
+
+#imagen {
+    background-color: white;
+    display: flex;
+    margin: 20px 40px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-radius: 5px;
+    width: 300px;
+    height: 350px;
+    align-items: center;
+    justify-content: center;
+}
+
+#imagen img {
+    width: 260px;
+    height: 300px;
+    border-radius: 5px;
+}
+
+#CajaProducto {
+    width: 400px;
+    height: 350px;
+    background-color: white;
+    margin: 20px 40px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-radius: 5px;
+}
+
+#Producto {
+    margin: 20px 15px;
+}
+
+#precio {
+    color: #EBA278;
+    font-size: 30px;
+    font-weight: bold;
+    margin: 10px;
+}
+
+#tallas button {
+    border: 2px solid #18181B;
+    border-radius: 5px;
+    width: 40px;
+    padding: 10px;
+    background-color: white;
+    margin-left: 10px;
+    font-weight: bold;
+}
+
+#cantidad {
+    display: flex;
+    gap: 20px;
+    margin: 10px;
+}
+
+#cantidad button {
+    border: 2px solid #18181B;
+    border-radius: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 10px;
+    background-color: white;
+    font-size: x-large;
+}
+
+#botonAddCarrito {
+    background-color: #EBA278;
+    border: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    height: 40px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+#parteBaja {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#imagenesPequeñas {
+    display: flex;
+    gap: 5px;
+    margin: 20px 40px;
+}
+
+#imagenesPequeñas img {
+    width: 70px;
+    border-radius: 10px;
+    transition: 0.2s ease;
+}
+
+#imagenesPequeñas img:hover {
+    transform: scale(1.10);
+}
+
+#detalles {
+    width: 400px;
+    height: 100px;
+    background-color: white;
+    margin: 20px 40px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-radius: 5px;
+}
+
+#detalles h3 {
+    margin: 5px 10px;
+}
+#detalles p {
+    margin: 0px 15px;
+}

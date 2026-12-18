@@ -1,10 +1,83 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excusómetro</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      display: grid; place-items: center; gap: 1.5rem;
+      font-family: system-ui, sans-serif;
+      background: #20232a; color: #eee;
+      padding: 2rem;
+    }
+    h1 { margin: 0; text-align: center; color: #61dafb; }
+    .contenedor { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; }
+
+    form, .excusa {
+      width: 320px; padding: 1.2rem;
+      border-radius: 10px; background: #2d313a;
+    }
+
+    label { display: block; margin: .8rem 0 .3rem; }
+    input[type="text"], select {
+      width: 100%; padding: .5rem; font: inherit;
+      border: 1px solid #555; border-radius: 5px; background: #fff; color: #222;
+    }
+    .check { display: flex; gap: .5rem; align-items: center; }
+    button {
+      margin-top: 1rem; width: 100%; padding: .6rem; font: inherit; font-weight: bold;
+      border: 0; border-radius: 5px; background: #61dafb; color: #20232a; cursor: pointer;
+    }
+
+    .excusa { background: #fffbe6; color: #333; font-family: Georgia, serif; }
+    .excusa h2 { margin: 0 0 .8rem; font-size: 1.1rem; }
+    .excusa p { margin: 0; line-height: 1.5; }
+    .excusa .firma { margin-top: 1rem; text-align: right; font-style: italic; }
+
+    /* Se activa desde JS */
+    .excusa.dramatica { background: #3a0d0d; color: #ffdede; }
+    .excusa.dramatica h2::after { content: " 😭"; }
+  </style>
 </head>
 <body>
-<script src="MejoraJuegoDados.js"></script>
+  <h1>Excusómetro</h1>
+
+  <div class="contenedor">
+    <form id="form-excusa">
+      <label for="nombre">Tu nombre</label>
+      <input type="text" id="nombre" name="nombre">
+
+      <label for="practica">Práctica no entregada</label>
+      <input type="text" id="practica" name="practica" placeholder="Ej.: Formularios en JS">
+
+      <label for="motivo">Motivo</label>
+      <select id="motivo" name="motivo">
+        <option value="perro">Mi perro se comió el portátil</option>
+        <option value="git">Hice git push y desapareció todo</option>
+        <option value="wifi">El wifi del instituto</option>
+        <option value="ia">La IA me dijo que ya estaba entregada</option>
+      </select>
+
+      <label class="check">
+        <input type="checkbox" id="drama" name="drama"> Modo dramático
+      </label>
+
+      <button type="submit">Generar excusa</button>
+    </form>
+
+    <article id="excusa" class="excusa">
+      <h2>Estimado profesor:</h2>
+      <p>
+        No he podido entregar la práctica <strong id="out-practica">???</strong>
+        porque <span id="out-motivo">???</span>.
+      </p>
+      <p class="firma">Atentamente, <span id="out-nombre">???</span></p>
+    </article>
+  </div>
+
+  <script src="app.js"></script>
 </body>
 </html>
