@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitGear</title>
+    <link href="estilos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav>
+        <h1>FIT GEAR</h1>
+        <div id="enlaces">
+            <a href="">CARRITO <i class="fa-solid fa-cart-shopping icono-naranja"></i></a>
+            <a href="">PERFIL <i class="fa-solid fa-user icono-naranja"></i></a>
+        </div>
+    </nav>
+    
+        <div id="buscadorOrden">
+            <input type="text" placeholder="🔍 Bucar productos...">
+            <div id="selector">
+                <select name="ordenar">
+                    <option>Ordenar por: Relevancia</option>
+                    <option>Precio: de menor a mayor</option>
+                    <option>Precio: de mayor a menor</option>
+                    <option>Más recientes</option>
+                </select>
+            </div>
+        </div>
+            
+    <main class="contenedor-principal">
+        <aside class="filtros">
+            <h2>FILTROS</h2>
+
+            <div class="grupo-filtro">
+                <label><input type="checkbox"> Proteínas</label>
+                <label><input type="checkbox"> Camisetas</label>
+                <label><input type="checkbox"> Sudaderas</label>
+                <label><input type="checkbox"> Accesorios</label>
+            </div>
+
+            <div class="grupo-filtro">
+                <h3>Talla</h3>
+                <div class="tallas">
+                    <button type="button">S</button>
+                    <button type="button">M</button>
+                    <button type="button">L</button>
+                    <button type="button">XL</button>
+                </div>
+            </div>
+
+            <div class="grupo-filtro">
+                <h3>Precio</h3>
+                <input type="range" min="0" max="100" value="50" class="rango-precio">
+            </div>
+
+            <button class="btn-aplicar">Aplicar filtros</button>
+        </aside>
+
+        <section class="productos">
+            <article class="tarjeta">
+                <img src="https://www.hsnstore.com/media/catalog/product/cache/3380650127d143eec657262365bd2ea0/1/0/100-whey-protein-isolate-2kg-hsn1_1.webp" class="img-producto">
+                <h3>Whey Isolate Premium</h3>
+                <div class="tarjeta-pie">
+                    <span class="precio">29,99 €</span>
+                    <button class="btn-anadir">Añadir</button>
+                </div>
+            </article>
+
+            <article class="tarjeta">
+                <img src="https://www.bandini-pharma.es/wp-content/uploads/listing/es/creapure-creatina-micronizada-polvo-300-g-8033162422412-bandini-main-20261127093557-fihsmn-600x600.jpg" class="img-producto">
+                <h3>Creatina Monohidrato</h3>
+                <div class="tarjeta-pie">
+                    <span class="precio">14,99 €</span>
+                    <button class="btn-anadir">Añadir</button>
+                </div>
+            </article>
+
+            <article class="tarjeta">
+                <img src="https://m.media-amazon.com/images/I/71YxniUf0nL._AC_AIweblab1392912,T4_FMavif_SF1018.5,1018.5_PQ65_.jpg?aicid=detailPage-mediaBlock" class="img-producto">
+                <h3>Camiseta Técnica DryRun</h3>
+                <div class="tarjeta-pie">
+                    <span class="precio">19,99 €</span>
+                    <button class="btn-anadir">Añadir</button>
+                </div>
+            </article>
+
+            <article class="tarjeta">
+                <img src="https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/618+8HGZbxL._AC_SL1500_.jpg" class="img-producto">
+                <h3>Mallas Compression Running</h3>
+                <div class="tarjeta-pie">
+                    <span class="precio">34,99 €</span>
+                    <button class="btn-anadir">Añadir</button>
+                </div>
+            </article>
+
+            <article class="tarjeta">
+                <img src="https://media.th4.com/neGFch7qHb83O1AzRVYej7FlfnBvTzP5zT711vLaSC8/pr:1000x1000/aHR0cDovL21lZGlhMi5kZXNpZ25wYXJ0bmVyLmZyL2MvcC8yMTc0OS8yMTc0OS0xMTA5MS0xLndlYnA?v=1770900333" class="img-producto">
+                <h3>Hoodie Training Oversized</h3>
+                <div class="tarjeta-pie">
+                    <span class="precio">44,99 €</span>
+                    <button class="btn-anadir">Añadir</button>
+                </div>
+            </article>
+
+            <article class="tarjeta">
+                <img src="https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41zJBieZq9L._AC_SL1200_.jpg" class="img-producto">
+                <h3>Shaker Fit 700 ml</h3>
+                <div class="tarjeta-pie">
+                    <span class="precio">9,99 €</span>
+                    <button class="btn-anadir">Añadir</button>
+                </div>
+            </article>
+        </section>
+
+    </main>
+</body>
+</html>
